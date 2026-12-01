@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urbann Icee 23 | Granizados en Bogotá</title>
+<meta name="description" content="Urbann Icee 23: granizados con actitud urbana en Bogotá. #LOW_BOGOT4">
+<meta name="theme-color" content="#07040c">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07040c; --bg2:#120a1f; --morado:#8b3dff; --morado2:#b57bff;
+    --rosa:#ff1f7a; --azul:#3fb6ff; --blanco:#fff; --gris:#b9b2c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--blanco);font-family:'Inter',sans-serif;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .topbar{background:linear-gradient(90deg,var(--morado),var(--rosa));text-align:center;
+    font-size:.85rem;font-weight:600;padding:8px 16px;letter-spacing:.5px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(7,4,12,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(139,61,255,.3)}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .marca span{font-family:'Permanent Marker',cursive;font-size:1.35rem}
+  .marca b{color:var(--rosa);font-weight:400}
+  .links{display:flex;gap:24px;font-weight:600}
+  .links a:hover{color:var(--rosa)}
+  .btn-ig{background:var(--rosa);padding:9px 18px;border-radius:30px;font-weight:800;font-size:.9rem;
+    box-shadow:0 0 18px rgba(255,31,122,.6)}
+  .hamb{display:none;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;padding:60px 16px 80px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 15% 30%,rgba(139,61,255,.35),transparent 45%),
+               radial-gradient(circle at 85% 70%,rgba(255,31,122,.3),transparent 45%)}
+  .hero-in{position:relative;max-width:1100px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .etiqueta{display:inline-block;font-family:'Bebas Neue';letter-spacing:3px;font-size:1.1rem;
+    color:var(--azul);border:1px solid var(--azul);padding:4px 16px;border-radius:30px;margin-bottom:18px}
+  .hero h1{font-family:'Permanent Marker',cursive;font-size:clamp(3rem,8vw,6rem);line-height:.95;
+    text-shadow:0 0 25px rgba(139,61,255,.8)}
+  .hero h1 em{color:var(--rosa);font-style:normal;text-shadow:0 0 25px rgba(255,31,122,.9)}
+  .hashtag{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:4px;color:var(--gris);margin:10px 0 18px}
+  .hero p.intro{color:var(--gris);font-size:1.1rem;max-width:460px;margin-bottom:28px;line-height:1.6}
+  .destacado{position:relative;border-radius:24px;overflow:hidden;border:3px solid var(--morado);
+    box-shadow:0 0 45px rgba(139,61,255,.6);max-width:420px;margin-left:auto}
+  .destacado img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .destacado .precio-flot{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(7,4,12,.85);
+    backdrop-filter:blur(6px);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  .precio-flot strong{font-family:'Bebas Neue';font-size:1.7rem;letter-spacing:1px}
+  .precio-flot span{color:var(--rosa);font-weight:800}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 30px;border-radius:40px;font-weight:800;font-size:1rem;cursor:pointer;border:none;
+    transition:transform .2s;text-align:center}
+  .btn:hover{transform:scale(1.05)}
+  .btn-rosa{background:var(--rosa);color:#fff;box-shadow:0 0 25px rgba(255,31,122,.6)}
+  .btn-borde{background:transparent;color:#fff;border:2px solid var(--morado2)}
+
+  section{padding:85px 16px}
+  .contenedor{max-width:1200px;margin:auto}
+  .titulo{text-align:center;margin-bottom:45px}
+  .titulo small{font-family:'Bebas Neue';letter-spacing:3px;color:var(--rosa);font-size:1.2rem}
+  .titulo h2{font-family:'Permanent Marker',cursive;font-size:clamp(2.2rem,6vw,3.5rem)}
+  .titulo p{color:var(--gris);margin-top:8px}
+
+  /* Menú */
+  .menu{background:var(--bg2)}
+  .grid-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+  .card{background:var(--bg);border:1px solid rgba(139,61,255,.35);border-radius:22px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 10px 35px rgba(139,61,255,.45)}
+  .card .foto{position:relative;cursor:pointer}
+  .card .foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .badge{position:absolute;top:12px;left:12px;background:var(--rosa);font-family:'Bebas Neue';letter-spacing:1.5px;
+    padding:4px 12px;border-radius:20px;font-size:1rem}
+  .badge.azul{background:var(--azul);color:#04121c}
+  .card .info{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:1.5px;line-height:1}
+  .card .tam{color:var(--gris);font-size:.9rem;margin:4px 0 14px}
+  .precios{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .fila{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;
+    background:rgba(255,255,255,.04)}
+  .fila span{color:var(--gris);font-size:.92rem}
+  .fila strong{font-size:1.15rem}
+  .fila.alc{background:rgba(255,31,122,.1)}
+  .fila.alc strong{color:var(--rosa)}
+  .card .btn{margin-top:auto;padding:12px;font-size:.95rem}
+
+  /* En tienda */
+  .tienda-box{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+    background:linear-gradient(135deg,rgba(139,61,255,.18),rgba(255,31,122,.12));
+    border:2px dashed var(--morado2);border-radius:28px;padding:34px}
+  .tienda-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tienda-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;cursor:pointer;
+    border:2px solid rgba(255,255,255,.12)}
+  .tienda-info .etiqueta{color:var(--rosa);border-color:var(--rosa)}
+  .tienda-info h3{font-family:'Permanent Marker';font-size:clamp(2rem,5vw,3rem);line-height:1;margin-bottom:10px}
+  .tienda-info p{color:var(--gris);margin-bottom:20px;line-height:1.6}
+  .tienda-info .precios{max-width:340px}
+
+  /* Galería */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:pointer;
+    transition:transform .3s,box-shadow .3s}
+  .galeria img:hover{transform:scale(1.04);box-shadow:0 0 25px rgba(255,31,122,.6)}
+
+  /* Ubicación */
+  .ubicacion{background:var(--bg2)}
+  .ubi-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+  .dato{background:var(--bg);border:1px solid rgba(139,61,255,.4);border-radius:16px;padding:20px;margin-bottom:16px}
+  .dato strong{display:block;font-size:1.2rem;color:var(--rosa);margin-bottom:4px}
+  .dato span{color:var(--gris)}
+  .ubi-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .mapa{border-radius:20px;overflow:hidden;border:3px solid var(--morado);height:400px}
+  .mapa iframe{width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg)}
+
+  footer{border-top:1px solid rgba(139,61,255,.3);padding:50px 16px 25px}
+  .foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  .foot h4{font-family:'Bebas Neue';letter-spacing:2px;font-size:1.3rem;margin-bottom:12px;color:var(--morado2)}
+  .foot a,.foot p{display:block;color:var(--gris);margin-bottom:8px}
+  .foot a:hover{color:var(--rosa)}
+  .redes{display:flex;gap:12px;margin-top:14px}
+  .redes a{width:42px;height:42px;border-radius:50%;background:var(--morado);display:grid;place-items:center;font-weight:800;color:#fff}
+  .copy{text-align:center;color:#6f6880;font-size:.85rem;margin-top:35px}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;
+    justify-content:center;z-index:100;padding:20px}
+  .modal.abierto{display:flex}
+  .modal img{max-height:88vh;border-radius:14px}
+  .cerrar{position:absolute;top:18px;right:24px;font-size:2.4rem;cursor:pointer;color:#fff;background:none;border:none}
+
+  .wa{position:fixed;bottom:22px;right:22px;width:60px;height:60px;border-radius:50%;background:#25d366;
+    display:grid;place-items:center;z-index:60;box-shadow:0 0 20px rgba(37,211,102,.6)}
+  .wa svg{width:32px;height:32px;fill:#fff}
+
+  @media(max-width:860px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;
+      background:var(--bg);padding:20px;gap:18px;border-bottom:1px solid var(--morado)}
+    .links.abierto{display:flex}
+    .hamb{display:block}
+    .btn-ig{display:none}
+    .hero-in,.tienda-box,.ubi-grid,.foot{grid-template-columns:1fr}
+    .hero-in{text-align:center}
+    .hero p.intro{margin:0 auto 28px}
+    .ctas{justify-content:center}
+    .destacado{margin:0 auto}
+    .tienda-box{padding:20px}
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="topbar">🕙 Todos los días 10:00 AM – 11:00 PM · Domicilios 24/7 · Suba, Bogotá</div>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="marca">
+      <img src="assets/img/logo.png" alt="Urbann Icee 23">
+      <span>URBANN <b>ICEE 23</b></span>
+    </a>
+    <div class="links" id="links">
+      <a href="#top">Inicio</a>
+      <a href="#menu">Menú</a>
+      <a href="#tienda">En tienda</a>
+      <a href="#galeria">Galería</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="../index.html" style="color:var(--azul)">← Tienda Low Bogot4</a>
+    </div>
+    <a href="https://www.instagram.com/urbann_icee23/" target="_blank" class="btn-ig">Síguenos</a>
+    <button class="hamb" onclick="document.getElementById('links').classList.toggle('abierto')">☰</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="etiqueta">SABOR DESTACADO</span>
+      <h1>URBANN<br><em>ICEE</em> 23</h1>
+      <p class="hashtag">#LOW_BOGOT4</p>
+      <p class="intro">Granizados cargados de dulces, con o sin alcohol. Estilo callejero, sabor de verdad.</p>
+      <div class="ctas">
+        <a href="#" data-wa="Hola! Quiero realizar el pedido de un granizado. Quisiera saber el tamaño y los sabores disponibles del día." class="btn btn-rosa">¡Pídelo Ya!</a>
+        <a href="#menu" class="btn btn-borde">Ver Menú</a>
+      </div>
+    </div>
+    <div class="destacado">
+      <img src="assets/img/mediano.jpg" alt="Granizado mediano Urbann Icee 23">
+      <div class="precio-flot">
+        <strong>MEDIANO</strong>
+        <span>desde $13.000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section class="menu" id="menu">
+  <div class="contenedor">
+    <div class="titulo">
+      <small>NUESTRO MENÚ</small>
+      <h2>Escoge tu granizado</h2>
+      <p>Todos los granizados vienen con o sin alcohol.</p>
+    </div>
+    <div class="grid-menu" id="grid-menu"></div>
+  </div>
+</section>
+
+<!-- SOLO EN TIENDA -->
+<section id="tienda">
+  <div class="contenedor">
+    <div class="tienda-box">
+      <div class="tienda-fotos">
+        <img src="assets/img/talla-s.jpg" alt="Granizado talla S" onclick="verFoto(this.src)">
+        <img src="assets/img/talla-s-2.jpg" alt="Granizado talla S" onclick="verFoto(this.src)">
+      </div>
+      <div class="tienda-info">
+        <span class="etiqueta">🏪 SOLO PARA RECOGER EN TIENDA</span>
+        <h3>TALLA S</h3>
+        <p>Disponible únicamente en nuestro local. Pásate, pídelo y llévatelo.</p>
+        <div class="precios">
+          <div class="fila"><span>Sin alcohol</span><strong>$10.000</strong></div>
+          <div class="fila alc"><span>Con alcohol</span><strong>$10.000</strong></div>
+        </div>
+        <a href="#ubicacion" class="btn btn-rosa">¿Cómo llegar?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" style="padding-top:0">
+  <div class="contenedor">
+    <div class="titulo">
+      <small>LA VUELTA</small>
+      <h2>Momentos Urbann</h2>
+      <p>Neón, música y granizado en mano.</p>
+    </div>
+    <div class="galeria" id="galeria-grid"></div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="ubicacion" id="ubicacion">
+  <div class="contenedor">
+    <div class="titulo">
+      <small>VISÍTANOS</small>
+      <h2>Lo más low de Bogotá</h2>
+    </div>
+    <div class="ubi-grid">
+      <div>
+        <div class="dato"><strong>📍 Calle 133 # 137 - 59</strong><span>Suba — Bogotá</span></div>
+        <div class="dato"><strong>🕙 Todos los días</strong><span>10:00 AM – 11:00 PM · Domicilios 24/7</span></div>
+        <div class="ubi-btns">
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle+133+%23+137-59+Suba+Bogota" target="_blank" class="btn btn-rosa">Ver en Google Maps</a>
+          <a href="https://www.instagram.com/urbann_icee23/" target="_blank" class="btn btn-borde">@urbann_icee23</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps?q=Calle+133+%23+137-59+Suba+Bogota&output=embed" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a href="#top" class="marca">
+        <img src="assets/img/logo.png" alt="Urbann Icee 23">
+        <span>URBANN <b>ICEE 23</b></span>
+      </a>
+      <p style="margin-top:12px">Vive la experiencia más urbana de Bogotá.</p>
+      <div class="redes">
+        <a href="https://www.instagram.com/urbann_icee23/" target="_blank">IG</a>
+        <a href="https://www.tiktok.com/@urbann_icee23" target="_blank">TT</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <a href="#top">Inicio</a><a href="#menu">Menú</a><a href="#tienda">En tienda</a>
+      <a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a>
+    </div>
+    <div>
+      <h4>Visítanos</h4>
+      <p>Calle 133 # 137 - 59, Suba, Bogotá</p>
+      <p>Todos los días, 10AM–11PM</p>
+      <p>Domicilios 24/7</p>
+    </div>
+  </div>
+  <p class="copy">© <span id="anio"></span> Urbann Icee 23. Todos los derechos reservados. #LOW_BOGOT4</p>
+</footer>
+
+<div class="modal" id="visor" onclick="if(event.target.id==='visor')this.classList.remove('abierto')">
+  <button class="cerrar" onclick="document.getElementById('visor').classList.remove('abierto')">×</button>
+  <img id="visor-img" src="" alt="">
+</div>
+
+<a href="#" data-wa="Hola! Quiero realizar el pedido de un granizado. Quisiera saber el tamaño y los sabores disponibles del día." class="wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script>
+  // ====== CONFIGURA AQUÍ ======
+  const WHATSAPP = '573213663828'; // tu número con 57 adelante, sin + ni espacios
+
+  // Productos del menú (domicilio / pedido)
+  const PRODUCTOS = [
+    { nombre:'Mini',              tam:'Granizado tamaño mini',     foto:'mini.jpg',           sin:8000,  con:10000 },
+    { nombre:'Mediano',           tam:'Granizado tamaño mediano',  foto:'mediano.jpg',        sin:13000, con:15000, badge:'Más pedido' },
+    { nombre:'XL',                tam:'Granizado tamaño XL',       foto:'xl.jpg',             sin:15000, con:18000 },
+    { nombre:'Granizado 16 oz',   tam:'Vaso de 16 onzas',          foto:'granizado-16oz.jpg', sin:16000, con:18000 },
+    { nombre:'Enchilado 16 oz',   tam:'Vaso de 16 onzas enchilado',foto:'enchilado-16oz.jpg', sin:18000, con:20000, badge:'Picante 🌶️' },
+    { nombre:'Coronita',          tam:'Cerveza Coronita',          foto:'coronita.jpg',       precio:5000, badgeAzul:'Bebida' },
+  ];
+  // Fotos de la galería
+  const GALERIA = ['mediano-2.jpg','xl-2.jpg','enchilado-16oz.jpg','mini.jpg','granizado-16oz.jpg','talla-s-2.jpg','xl.jpg','coronita.jpg'];
+  // ============================
+
+  const pesos = n => '$' + n.toLocaleString('es-CO');
+  const linkWA = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = linkWA(a.dataset.wa); a.target = '_blank';
+  });
+
+  const grid = document.getElementById('grid-menu');
+  PRODUCTOS.forEach(p => {
+    const precios = p.precio
+      ? `<div class="fila"><span>Precio</span><strong>${pesos(p.precio)}</strong></div>`
+      : `<div class="fila"><span>Sin alcohol</span><strong>${pesos(p.sin)}</strong></div>
+         <div class="fila alc"><span>Con alcohol</span><strong>${pesos(p.con)}</strong></div>`;
+    const badge = p.badge ? `<span class="badge">${p.badge}</span>`
+                : p.badgeAzul ? `<span class="badge azul">${p.badgeAzul}</span>` : '';
+    grid.insertAdjacentHTML('beforeend', `
+      <article class="card">
+        <div class="foto" onclick="verFoto('assets/img/${p.foto}')">
+          ${badge}<img src="assets/img/${p.foto}" alt="${p.nombre}" loading="lazy">
+        </div>
+        <div class="info">
+          <h3>${p.nombre}</h3>
+          <p class="tam">${p.tam}</p>
+          <div class="precios">${precios}</div>
+          <a class="btn btn-rosa" target="_blank" href="${linkWA('Hola! Quiero realizar el pedido de un granizado ' + p.nombre + ' (' + p.tam + '). Quisiera saber los sabores disponibles del día.')}">Pedir por WhatsApp</a>
+        </div>
+      </article>`);
+  });
+
+  const gal = document.getElementById('galeria-grid');
+  GALERIA.forEach(f => {
+    const img = document.createElement('img');
+    img.src = 'assets/img/' + f; img.alt = 'Urbann Icee 23'; img.loading = 'lazy';
+    img.onclick = () => verFoto(img.src);
+    gal.appendChild(img);
+  });
+
+  function verFoto(src){
+    document.getElementById('visor-img').src = src;
+    document.getElementById('visor').classList.add('abierto');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('visor').classList.remove('abierto');
+  });
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  document.querySelectorAll('.links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('links').classList.remove('abierto')));
+</script>
+</body>
+</html>
