@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low Bogot4 | Estilo callejero</title>
+<meta name="description" content="Low Bogot4: audio, luces LED, cascos, accesorios y más. Pide por WhatsApp.">
+<meta name="theme-color" content="#08060d">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="hero">
+  <span class="tag">#LOW_BOGOT4</span>
+  <h1>Estilo <em>callejero</em><br>para tu carro y tu moto</h1>
+  <p>Audio, luces, cascos, accesorios y más. Elige tus productos, arma el carrito y envía tu pedido por WhatsApp.</p>
+</section>
+
+<section class="banner-g">
+  <a href="granizados/index.html">
+    <div>
+      <strong>🧊 Urbann Icee 23</strong>
+      <span class="s">Granizados con actitud urbana. Mira el menú.</span>
+    </div>
+    <span class="go">Ver granizados →</span>
+  </a>
+</section>
+
+<section class="tools" id="catalogo">
+  <h2>Catálogo</h2>
+  <input class="search" id="q" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
+  <div class="chips" id="chips"></div>
+</section>
+
+<section class="grid" id="grid"></section>
+
+<section class="visita" id="ubicacion">
+  <div class="tools">
+    <h2>Visítanos</h2>
+  </div>
+  <div class="visita-grid">
+    <div>
+      <div class="dato"><strong>📍 Calle 133 # 137 - 59</strong><span>Suba — Bogotá</span></div>
+      <div class="ubi-btns">
+        <a href="https://www.google.com/maps/search/?api=1&query=Calle+133+%23+137-59+Suba+Bogota" target="_blank" rel="noopener" class="btn">Ver en Google Maps</a>
+        <a href="https://wa.me/573213663828" target="_blank" rel="noopener" class="btn wa">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps?q=Calle+133+%23+137-59+Suba+Bogota&output=embed" loading="lazy" allowfullscreen title="Mapa Low Bogot4"></iframe>
+    </div>
+  </div>
+</section>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+  montarLayout('tienda');
+  let cat = 'todo', texto = '';
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  function pintarChips() {
+    const todas = [{ id: 'todo', nombre: 'Todo' }, ...CATEGORIAS];
+    $('#chips').innerHTML = todas.map(c =>
+      `<button class="chip ${c.id === cat ? 'on' : ''}" data-c="${c.id}">${c.nombre}</button>`).join('');
+    $$('.chip').forEach(b => b.onclick = () => { cat = b.dataset.c; pintarChips(); pintar(); });
+  }
+
+  function pintar() {
+    const lista = PRODUCTOS.filter(p =>
+      (cat === 'todo' || p.cat === cat) && norm(p.nombre).includes(norm(texto)));
+    $('#grid').innerHTML = lista.length ? lista.map(p => {
+      const c = CATEGORIAS.find(x => x.id === p.cat).nombre;
+      const extra = p.imgs.length > 1 ? `${p.imgs.length} fotos` : (p.video ? '▶ Video' : '');
+      return `
+      <article class="card">
+        <a href="producto.html?id=${p.id}" class="ph" aria-label="${p.nombre}">
+          <img src="${img(p.imgs[0], true)}" alt="${p.nombre}" loading="lazy">
+          ${extra ? `<span class="tagv">${extra}</span>` : ''}
+        </a>
+        <div class="info">
+          <span class="cat">${c}</span>
+          <h3>${p.nombre}</h3>
+          <div class="pr">${htmlPrecio(p)}</div>
+          <a class="btn" href="producto.html?id=${p.id}">Ver producto</a>
+        </div>
+      </article>`;
+    }).join('') : '<p class="vacio">No encontramos productos con esa búsqueda.</p>';
+  }
+
+  $('#q').addEventListener('input', e => { texto = e.target.value; pintar(); });
+  pintarChips(); pintar();
+</script>
+</body>
+</html>

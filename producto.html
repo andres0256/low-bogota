@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Producto | Low Bogot4</title>
+<meta name="theme-color" content="#08060d">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main"></main>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+  montarLayout('tienda');
+  const id = new URLSearchParams(location.search).get('id');
+  const p = byId(id);
+  const main = $('#main');
+
+  if (!p) {
+    main.innerHTML = '<div class="vacio-c"><h2>Producto no encontrado</h2><a class="btn" href="index.html">Volver a la tienda</a></div>';
+  } else {
+    document.title = p.nombre + ' | Low Bogot4';
+    const catN = CATEGORIAS.find(c => c.id === p.cat).nombre;
+    let vi = p.variantes ? 0 : null, qty = 1, actual = 0;
+
+    // medios: fotos + video (si hay)
+    const medios = p.imgs.map(s => ({ t: 'img', s }));
+    if (p.video) { medios.splice(0, 1, { t: 'video', s: p.video, poster: p.imgs[0] }); }
+
+    main.innerHTML = `
+    <div class="crumbs"><a href="index.html">Tienda</a> / <a href="index.html#catalogo">${catN}</a> / ${p.nombre}</div>
+    <section class="prod">
+      <div class="gal">
+        <div class="big" id="big"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="det">
+        <span class="cat">${catN}</span>
+        <h1>${p.nombre}</h1>
+        <div class="precio" id="precio"></div>
+        <p class="desc">${p.desc}</p>
+        ${p.cat === 'vapers' ? '<div class="warn">🔞 Venta solo para mayores de 18 años.</div>' : ''}
+        ${p.variantes ? `<h4>${p.varLabel || 'Potencia'}</h4><div class="vars" id="vars"></div>` : ''}
+        <h4>Cantidad</h4>
+        <div class="qty-row">
+          <div class="qty"><button id="menos" aria-label="Menos">−</button><span id="n">1</span><button id="mas" aria-label="Más">+</button></div>
+        </div>
+        <div class="acts">
+          <button class="btn full" id="add">Agregar al carrito</button>
+          <a class="btn ghost full" href="carrito.html">Ir al carrito</a>
+        </div>
+      </div>
+    </section>
+    <section class="rel"><h2>También te puede gustar</h2><div class="grid" id="rel"></div></section>`;
+
+    function mostrar(i) {
+      actual = i; const m = medios[i];
+      $('#big').innerHTML = m.t === 'video'
+        ? `<video src="video/${m.s}.mp4" poster="img/${m.poster}.jpg" controls playsinline preload="metadata"></video>`
+        : `<img src="img/${m.s}.jpg" alt="${p.nombre}">`;
+      $$('#thumbs button').forEach((b, k) => b.classList.toggle('on', k === i));
+    }
+    $('#thumbs').innerHTML = medios.length > 1 || p.video ? medios.map((m, i) =>
+      `<button aria-label="Foto ${i + 1}" data-i="${i}"><img src="thumb/${m.t === 'video' ? m.poster : m.s}.jpg" alt="">${m.t === 'video' ? '<span class="play">▶</span>' : ''}</button>`).join('') : '';
+    $$('#thumbs button').forEach(b => b.onclick = () => mostrar(+b.dataset.i));
+    if (!(medios.length > 1 || p.video)) $('#thumbs').remove();
+
+    function pintarPrecio() {
+      const pr = precioDe(p, vi);
+      $('#precio').innerHTML = pr == null ? '<span class="consultar">Consultar precio por WhatsApp</span>' : cop(pr);
+    }
+    if (p.variantes) {
+      $('#vars').innerHTML = p.variantes.map((v, i) => `<button data-v="${i}" class="${i === 0 ? 'on' : ''}">${v.nombre}</button>`).join('');
+      $$('#vars button').forEach(b => b.onclick = () => {
+        vi = +b.dataset.v; $$('#vars button').forEach(x => x.classList.toggle('on', x === b));
+        if (p.variantes[vi].img != null) mostrar(p.variantes[vi].img); pintarPrecio();
+      });
+    }
+    $('#menos').onclick = () => { qty = Math.max(1, qty - 1); $('#n').textContent = qty; };
+    $('#mas').onclick = () => { qty = Math.min(99, qty + 1); $('#n').textContent = qty; };
+    $('#add').onclick = () => { agregar(p.id, vi, qty); toast('✔ Agregado al carrito'); };
+
+    mostrar(0); pintarPrecio();
+
+    // relacionados
+    const rel = PRODUCTOS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+    const extra = PRODUCTOS.filter(x => x.cat !== p.cat && x.id !== p.id).slice(0, 4 - rel.length);
+    $('#rel').innerHTML = [...rel, ...extra].map(r => `
+      <article class="card"><a href="producto.html?id=${r.id}" class="ph"><img src="${img(r.imgs[0], true)}" alt="${r.nombre}" loading="lazy"></a>
+      <div class="info"><h3>${r.nombre}</h3><div class="pr">${htmlPrecio(r)}</div>
+      <a class="btn" href="producto.html?id=${r.id}">Ver producto</a></div></article>`).join('');
+  }
+</script>
+</body>
+</html>

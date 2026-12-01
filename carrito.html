@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrito | Low Bogot4</title>
+<meta name="theme-color" content="#08060d">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap"><h1>Tu carrito</h1><div id="cont"></div></main>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+  montarLayout('');
+  const DATOS_KEY = 'lowBogotaCliente';
+
+  // Devuelve líneas válidas con producto, nombre, precio unitario
+  function lineas() {
+    return leer().map(it => {
+      const p = byId(it.id); if (!p) return null;
+      const v = p.variantes && it.vi != null ? p.variantes[it.vi] : null;
+      return { ...it, p, nombre: p.nombre + (v ? ' ' + v.nombre : ''),
+               foto: v && v.img != null ? p.imgs[v.img] : p.imgs[0], precio: precioDe(p, it.vi) };
+    }).filter(Boolean);
+  }
+
+  function calc(ls) {
+    let total = 0, pendientes = 0;
+    ls.forEach(l => { if (l.precio == null) pendientes++; else total += l.precio * l.qty; });
+    return { total, pendientes };
+  }
+
+  function mensaje(ls) {
+    const { total, pendientes } = calc(ls);
+    const nombre = ($('#nom')?.value || '').trim();
+    const nota = ($('#nota')?.value || '').trim();
+    let m = '*🛒 NUEVO PEDIDO · LOW BOGOT4*\n';
+    if (nombre) m += `Cliente: ${nombre}\n`;
+    m += '\n*Detalle del pedido:*\n';
+    ls.forEach((l, i) => {
+      m += l.precio == null
+        ? `${i + 1}. ${l.nombre} x${l.qty} — precio por confirmar\n`
+        : `${i + 1}. ${l.nombre} x${l.qty} — ${cop(l.precio)} c/u = *${cop(l.precio * l.qty)}*\n`;
+    });
+    m += total === 0 && pendientes ? '\n*TOTAL: por confirmar*' : `\n*TOTAL: ${cop(total)}*`;
+    if (pendientes) m += ` (+ ${pendientes} producto${pendientes > 1 ? 's' : ''} con precio por confirmar)`;
+    if (nota) m += `\n\nNota: ${nota}`;
+    m += '\n\nQuedo atento para coordinar el pago y la entrega. Gracias!';
+    return m;
+  }
+
+  function pintar() {
+    const ls = lineas(), cont = $('#cont');
+    if (!ls.length) {
+      cont.innerHTML = '<div class="vacio-c"><p>Tu carrito está vacío.</p><a class="btn" href="index.html">Ir a la tienda</a></div>';
+      return;
+    }
+    // conservar lo que el cliente ya escribió
+    const guardado = (() => { try { return JSON.parse(localStorage.getItem(DATOS_KEY)) || {}; } catch (e) { return {}; } })();
+    const nom = $('#nom') ? $('#nom').value : (guardado.nom || '');
+    const nota = $('#nota') ? $('#nota').value : (guardado.nota || '');
+    const { total, pendientes } = calc(ls);
+    cont.innerHTML = `
+    <div class="cart-grid">
+      <div>${ls.map((l, i) => `
+        <div class="item">
+          <a href="producto.html?id=${l.p.id}"><img src="${img(l.foto, true)}" alt="${l.nombre}"></a>
+          <div>
+            <h3>${l.p.nombre}</h3>
+            ${l.p.variantes ? `<div class="v">${l.p.variantes[l.vi].nombre}</div>` : ''}
+            <div class="u">${l.precio == null ? 'Precio por confirmar' : cop(l.precio) + ' c/u'}</div>
+            <div class="qty"><button data-a="menos" data-i="${i}" aria-label="Menos">−</button><span>${l.qty}</span><button data-a="mas" data-i="${i}" aria-label="Más">+</button></div>
+            <br><button class="rm" data-a="quitar" data-i="${i}">Quitar</button>
+          </div>
+          <div class="sub">${l.precio == null ? '—' : cop(l.precio * l.qty)}</div>
+        </div>`).join('')}
+        <a class="btn ghost" href="index.html">← Seguir comprando</a>
+      </div>
+      <aside class="resumen">
+        <h2>Resumen del pedido</h2>
+        ${ls.map(l => `<div class="fila"><span>${l.qty} × ${l.nombre}</span><span>${l.precio == null ? '—' : cop(l.precio * l.qty)}</span></div>`).join('')}
+        <div class="fila total"><span>Total</span><span>${total === 0 && pendientes ? 'Por confirmar' : cop(total)}</span></div>
+        ${pendientes ? `<p class="nota">${pendientes} producto${pendientes > 1 ? 's' : ''} sin precio: te lo confirmamos por WhatsApp.</p>` : ''}
+        <label for="nom">Tu nombre</label>
+        <input id="nom" placeholder="Nombre" value="${nom.replace(/"/g, '&quot;')}">
+        <label for="nota">Dirección o notas (opcional)</label>
+        <textarea id="nota" rows="3" placeholder="Barrio, dirección, observaciones…">${nota.replace(/</g, '&lt;')}</textarea>
+        <br><br>
+        <button class="btn wa full" id="enviar">Enviar pedido por WhatsApp</button>
+        <button class="btn ghost full" id="vaciar" style="margin-top:10px">Vaciar carrito</button>
+      </aside>
+    </div>`;
+
+    $$('[data-a]').forEach(b => b.onclick = () => {
+      const c = leer(), i = +b.dataset.i, a = b.dataset.a;
+      // las líneas válidas pueden diferir del array crudo: ubicamos por id+vi
+      const l = ls[i], it = c.find(x => x.id === l.id && x.vi === l.vi);
+      if (a === 'mas') it.qty = Math.min(99, it.qty + 1);
+      if (a === 'menos') it.qty = Math.max(1, it.qty - 1);
+      if (a === 'quitar') c.splice(c.indexOf(it), 1);
+      guardar(c); pintar();
+    });
+    $('#vaciar').onclick = () => { if (confirm('¿Vaciar el carrito?')) { guardar([]); pintar(); } };
+    ['#nom', '#nota'].forEach(s => $(s).addEventListener('input', () => {
+      try { localStorage.setItem(DATOS_KEY, JSON.stringify({ nom: $('#nom').value, nota: $('#nota').value })); } catch (e) {}
+    }));
+    $('#enviar').onclick = () => {
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje(lineas()))}`;
+      window.open(url, '_blank', 'noopener');
+    };
+  }
+  pintar();
+</script>
+</body>
+</html>
